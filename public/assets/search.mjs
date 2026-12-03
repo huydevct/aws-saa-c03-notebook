@@ -55,7 +55,8 @@ function revealSearchMatch(match){
     if(window.innerWidth<=820)closeSearch();
     match.element.scrollIntoView({block:"start"});
     match.element.getAnimations().forEach(animation=>animation.cancel());
-    match.element.animate([{backgroundColor:"#FEF9C3",outline:"2px solid #EAB308",outlineOffset:"3px"},{backgroundColor:"#FEF9C3",outline:"2px solid #EAB308",outlineOffset:"3px"}],{duration:1800});
+    const rootStyle=getComputedStyle(document.documentElement),flash={backgroundColor:rootStyle.getPropertyValue("--flash-bg").trim(),outline:`2px solid ${rootStyle.getPropertyValue("--flash-outline").trim()}`,outlineOffset:"3px"};
+    match.element.animate([flash,flash],{duration:1800});
   };
   if(location.hash.replace(/^#\/?/,"")===match.hash)reveal();
   else{window.addEventListener("hashchange",reveal,{once:true});location.hash="#/"+match.hash;}

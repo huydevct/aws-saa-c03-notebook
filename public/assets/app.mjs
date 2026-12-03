@@ -61,3 +61,18 @@ document.addEventListener("keydown", event => {
 renderDomainFilters();
 route();
 renderCards();
+
+const themeToggle = document.getElementById("themeToggle");
+const syncThemeToggle = () => themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
+syncThemeToggle();
+themeToggle.onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch {}
+  syncThemeToggle();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", event => {
+  try { if (localStorage.getItem("theme")) return; } catch {}
+  document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+  syncThemeToggle();
+});
